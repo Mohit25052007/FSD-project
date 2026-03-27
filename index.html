@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Student Portal</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+    <!-- ======== Login / Register Page ======== -->
+    <div id="auth-page" style="display: block;">
+        <center>
+            <h1>Smart Student Portal</h1>
+            <p>Welcome! Please login or register.</p>
+
+            <div id="login-form">
+                <h2>Login</h2>
+                Email: <input type="text" id="login-email"><br><br>
+                Password: <input type="password" id="login-password"><br><br>
+                <button onclick="loginUser()">Login</button>
+                <p>New here? <a href="#" onclick="showRegister()">Register</a></p>
+            </div>
+
+            <div id="register-form" style="display: none;">
+                <h2>Register</h2>
+                Full Name: <input type="text" id="reg-name"><br><br>
+                Email: <input type="text" id="reg-email"><br><br>
+                Phone: <input type="text" id="reg-phone"><br><br>
+                Department: <input type="text" id="reg-dept"><br><br>
+                Roll Number: <input type="text" id="reg-roll"><br><br>
+                Password: <input type="password" id="reg-password"><br><br>
+                <button onclick="registerUser()">Register</button>
+                <p>Have an account? <a href="#" onclick="showLogin()">Login</a></p>
+            </div>
+            
+            <p id="auth-message" style="color: red;"></p>
+        </center>
+    </div>
+
+    <!-- ======== Main App Dashboard ======== -->
+    <div id="app-page" style="display: none;">
+        
+        <!-- Sidebar Navigation -->
+        <div id="sidebar" class="sidebar">
+            <h2>SSP Sidebar</h2>
+            <hr>
+            <ul>
+                <li><a href="#" onclick="openPage('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="openPage('profile')">Profile</a></li>
+                <li><a href="#" onclick="openPage('timetable')">Timetable</a></li>
+                <li><a href="#" onclick="openPage('tools')">Tools</a></li>
+                <li><a href="#" onclick="openPage('gallery')">Gallery</a></li>
+                <hr>
+                <li><a href="#" onclick="logoutUser()">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="content" class="content">
+            <h1 id="page-title">Dashboard</h1>
+            <hr>
+
+            <!-- 1. Dashboard Page -->
+            <div id="page-dashboard" class="page" style="display: block;">
+                <h2>Welcome, <span id="dash-name">Student</span>!</h2>
+                <p>Have a great day!</p>
+                <br>
+                <table border="1" cellpadding="10" width="100%">
+                    <tr>
+                        <td align="center">
+                            <h3>My Profile</h3>
+                            <button onclick="openPage('profile')">View Profile</button>
+                        </td>
+                        <td align="center">
+                            <h3>My Timetable</h3>
+                            <button onclick="openPage('timetable')">View Timetable</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center">
+                            <h3>My Tools</h3>
+                            <button onclick="openPage('tools')">View Tools</button>
+                        </td>
+                        <td align="center">
+                            <h3>Gallery</h3>
+                            <button onclick="openPage('gallery')">View Gallery</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 2. Profile Page -->
+            <div id="page-profile" class="page" style="display: none;">
+                <h2>Student Profile Details</h2>
+                <table border="1" cellpadding="10" width="50%">
+                    <tr>
+                        <td><b>Full Name:</b></td>
+                        <td id="prof-name"></td>
+                    </tr>
+                    <tr>
+                        <td><b>Email ID:</b></td>
+                        <td id="prof-email"></td>
+                    </tr>
+                    <tr>
+                        <td><b>Phone:</b></td>
+                        <td id="prof-phone"></td>
+                    </tr>
+                    <tr>
+                        <td><b>Department:</b></td>
+                        <td id="prof-dept"></td>
+                    </tr>
+                    <tr>
+                        <td><b>Roll Number:</b></td>
+                        <td id="prof-roll"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 3. Timetable Page -->
+            <div id="page-timetable" class="page" style="display: none;">
+                <h2>Weekly Timetable</h2>
+                <table border="1" cellpadding="10" width="100%">
+                    <tr style="background-color: lightgray;">
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                    <tr>
+                        <td>09:00 - 10:00</td>
+                        <td>Maths</td>
+                        <td>Physics</td>
+                        <td>Chemistry</td>
+                        <td>Data Structures</td>
+                        <td>English</td>
+                    </tr>
+                    <tr>
+                        <td>10:00 - 11:00</td>
+                        <td>English</td>
+                        <td>Maths</td>
+                        <td>Computer Science</td>
+                        <td>Physics</td>
+                        <td>Chemistry</td>
+                    </tr>
+                    <tr>
+                        <td>11:00 - 11:30</td>
+                        <td colspan="5" align="center" style="background-color: lightyellow;"><b>Short Break</b></td>
+                    </tr>
+                    <tr>
+                        <td>11:30 - 12:30</td>
+                        <td>Computer Science</td>
+                        <td>Data Structures</td>
+                        <td>English</td>
+                        <td>Chemistry</td>
+                        <td>Maths</td>
+                    </tr>
+                    <tr>
+                        <td>12:30 - 01:30</td>
+                        <td colspan="5" align="center" style="background-color: lightyellow;"><b>Lunch Break</b></td>
+                    </tr>
+                    <tr>
+                        <td>01:30 - 03:00</td>
+                        <td>Physics Lab</td>
+                        <td>Computer Lab</td>
+                        <td>Library</td>
+                        <td>Chemistry Lab</td>
+                        <td>Sports</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 4. Tools Page -->
+            <div id="page-tools" class="page" style="display: none;">
+                
+                <table width="100%" border="0" cellpadding="20">
+                    <tr>
+                        <!-- Calculator Area -->
+                        <td valign="top" width="50%" style="border: 1px solid black;">
+                            <h2>Calculator</h2>
+                            <input type="text" id="calc-input" placeholder="e.g. 5 + 5" style="width: 200px;">
+                            <button onclick="calculateMath()">Calculate</button>
+                            <p>Result: <b id="calc-result">0</b></p>
+                            <hr>
+                            <p><small>Type a math problem and click calculate.</small></p>
+                        </td>
+
+                        <!-- Number Checker Area -->
+                        <td valign="top" width="50%" style="border: 1px solid black;">
+                            <h2>Number Checker</h2>
+                            <input type="number" id="num-input" placeholder="Enter number...">
+                            <button onclick="checkNumber()">Check Number</button>
+                            <p id="num-result">Result will show here.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <!-- Unit Converter Area -->
+                        <td valign="top" width="50%" style="border: 1px solid black;">
+                            <h2>Kilometers to Miles Convertor</h2>
+                            <input type="number" id="km-input" placeholder="Kilometers">
+                            <button onclick="convertKmToMiles()">Convert</button>
+                            <p>Miles: <b id="miles-result">0</b></p>
+                        </td>
+
+                        <!-- GPA Calculator Area -->
+                        <td valign="top" width="50%" style="border: 1px solid black;">
+                            <h2>Simple GPA Calculator</h2>
+                            <p>Subject 1 Grade (out of 10): <input type="number" id="sub1" value="8" max="10"></p>
+                            <p>Subject 2 Grade (out of 10): <input type="number" id="sub2" value="9" max="10"></p>
+                            <p>Subject 3 Grade (out of 10): <input type="number" id="sub3" value="7" max="10"></p>
+                            <button onclick="calculateGpa()">Calculate GPA</button>
+                            <p>Average GPA: <b id="gpa-result">0</b></p>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <!-- 5. Gallery Page -->
+            <div id="page-gallery" class="page" style="display: none;">
+                <h2>Campus Gallery</h2>
+                <p>Click the buttons below to filter images.</p>
+                <button onclick="filterImages('all')">Show All</button>
+                <button onclick="filterImages('campus')">Campus</button>
+                <button onclick="filterImages('canteen')">Canteen</button>
+
+                <br><br>
+                
+                <table cellpadding="10">
+                    <tr>
+                        <td>
+                            <div class="gallery-img campus">
+                                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=300" alt="Campus Building">
+                                <p>Campus Building</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="gallery-img campus">
+                                <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=300" alt="Library">
+                                <p>Main Library</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="gallery-img canteen">
+                                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=300" alt="Canteen">
+                                <p>Food Court / Canteen</p>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Link empty script file -->
+    <script src="./script (1).js"></script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* Basic Website Styles */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    color: darkblue;
+}
+
+a {
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    background-color: darkblue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+button:hover {
+    background-color: blue;
+}
+
+input {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    width: 250px;
+}
+
+table {
+    background-color: white;
+    border-collapse: collapse;
+}
+
+hr {
+    border: 1px solid #ccc;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 200px;
+    background-color: lightblue;
+    height: 100vh; /* Full height of the screen */
+    float: left; /* Keep sidebar on the left */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    font-size: 18px;
+    color: darkblue;
+    font-weight: bold;
+}
+
+/* Content Area Styling */
+.content {
+    margin-left: 220px; /* Leave space for sidebar */
+    padding: 20px;
+}
+
+/* Gallery Styling */
+.gallery-img {
+    text-align: center;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: white;
+}
+
+.gallery-img img {
+    border: 1px solid black;
+}
